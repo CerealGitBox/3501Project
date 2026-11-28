@@ -33,6 +33,7 @@ switch global.substate {
 		
 		if (answers_compared && !failed_minigame) {
 			show_debug_message("MINIGAME WON");
+			audio_play_sound(snd_mg_win, 1, false);
 			parent_part.broken = false;
 			_pc.parts_fixed++;
 			global.substate = SUBSTATE.IN_COMPUTER;
@@ -40,6 +41,7 @@ switch global.substate {
 		}
 		
 		if (failed_minigame) {
+			audio_play_sound(snd_mg_failed, 1, false);
 			parent_part.broken = false;
 			parent_part.failed = true;
 			_pc.parts_failed++;

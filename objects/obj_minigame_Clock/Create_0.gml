@@ -24,11 +24,13 @@ next_beat = 1;
 
 preview_timer = 0;
 preview_beat = 0;
+preview_total = total_beats / 2;
 preview_done = false;
 
-alarm_beat_count = 0;
-alarm_timer = 0;
-alarm_text = "";
+countdown_timer = 0;
+countdown_beat = 0;
+countdown_total = total_beats / 2;
+countdown_text = "";
 
 checking_bpm = false;
 beat_played = false;
@@ -40,6 +42,9 @@ box_h = 600;
 
 tracer_x = box_x;
 tracer_y = box_y+box_h - 50;
+tracer_prev_x = [];
+tracer_prev_y = [];
+
 tracer_base_y = tracer_y;
 tracer_speed = 250;
 tracer_col = c_lime;

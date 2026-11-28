@@ -20,6 +20,7 @@ switch global.substate {
 					transition_start(rm_minigame, sq_fadeout_white, sq_fadein_white);
 				} else {
 					show_debug_message("NOT BROKEN!!!!");
+					global.death_timer -= 15;
 				}
 			}
 		}

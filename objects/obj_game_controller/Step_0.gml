@@ -1,3 +1,14 @@
+if (global.substate == SUBSTATE.IN_COMPUTER ||
+global.substate == SUBSTATE.IN_MINIGAME) {
+	if (point_in_rectangle(mouse_x, mouse_y, 750, 0, 1150, 100)) {
+		timer_y = lerp(timer_y, 100, 0.1);
+		timebar_y = lerp(timebar_y, 40, 0.1);
+	} else {
+		timer_y = lerp(timer_y, -100, 0.1);
+		timebar_y = lerp(timebar_y, -400, 0.1)
+	}
+}
+
 switch global.game_state {
 	case GAME_STATE.TITLE:
 		if (!instance_exists(obj_start_button)) {
@@ -17,15 +28,22 @@ switch global.game_state {
 	break;
 	
 	case GAME_STATE.LEVEL:
-		if (global.death_timer > 0) {
+		if (global.death_timer > 0 && !won_level) {
 			global.death_timer -= delta_time / 1000000;
+			timebar_current = global.death_timer;
 		} else {
 			show_debug_message("GAME OVER");
 			transition_start(rm_title, sq_fadeout, sq_fadein);
 		}
 		
+		if (global.money >= money_reqs[global.level_number]) {
+			won_level = true;
+		}
+		
 		switch global.substate {
 		case SUBSTATE.DEFAULT:
+			timer_y = lerp(timer_y, 100, 0.1);
+			timebar_y = lerp(timebar_y, 40, 0.1);
 			back_main_spawned = false;
 			if (!first_folder_spawned) {
 				instance_create_layer(103, 798, "Instances", obj_folder);

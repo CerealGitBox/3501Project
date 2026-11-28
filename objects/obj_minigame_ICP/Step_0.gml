@@ -57,7 +57,6 @@ case SUBSTATE.IN_MINIGAME:
 			button_y+sprite_get_height(spr_mg_button_yes))) {
 				if (mouse_check_button_pressed(mb_left)) {
 					if (faulty) {
-						show_debug_message("WON")
 						icp_state = ICP_STATE.OTHER;
 					} else {
 						icp_state = ICP_STATE.OTHER;
@@ -70,7 +69,8 @@ case SUBSTATE.IN_MINIGAME:
 			button_y+sprite_get_height(spr_mg_button_no))) {
 				if (mouse_check_button_pressed(mb_left)) {
 					if (!faulty) {
-						show_debug_message("WON")
+						show_debug_message("WON");
+						audio_play_sound(snd_mg_win, 1, false);
 						icp_state = ICP_STATE.OTHER;
 					} else {
 						icp_state = ICP_STATE.OTHER;
@@ -87,6 +87,7 @@ case SUBSTATE.IN_MINIGAME:
 				transition_start(rm_pc, sq_fadeout_white, sq_fadein_white);
 			} else {
 				show_debug_message("FAILED");
+				audio_play_sound(snd_mg_failed, 1, false);
 				parent_part.broken = false;
 				parent_part.failed = true;
 				_pc.parts_failed++;

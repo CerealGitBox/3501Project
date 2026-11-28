@@ -49,8 +49,16 @@ global.level_timers = [
 global.death_timer = global.level_timers[0];
 	//if the death timer reaches 0, the player fails the level and must restart
 	//every time a minigame is failed, 15 seconds is subtracted from the timer
-timer_x = 1700;
-timer_y = 50;
+timebar_current = global.death_timer;
+timebar_max = timebar_current;
+
+timer_x = 860;
+timer_y = 100;
+
+timebar_x = 750;
+timebar_y = 40;
+timebar_w = 400;
+timebar_h = 40;
 
 global.max_parts = [2, 3, 3, 4, 5];
 	//array dictating how many parts can be broken on a single CPU for each level
@@ -69,6 +77,9 @@ global.money = 0;
 	//player must earn a certain amount of money to pass each level
 	//fixing CPU parts awards money, more parts fixed = more money
 	//every failed minigame halves money
+money_reqs = [50, 70, 90, 120, 200];
+global.money_req = money_reqs[global.level_number];
+won_level = false;
 
 global.game_finished = false;
 	//flag to check if player has completed the whole game

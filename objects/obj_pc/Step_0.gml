@@ -1,16 +1,24 @@
 if (good_timer_done) {
-	if (x > -500) {
-		x = lerp(x, -500, 0.1);
+	if (x > -1000) {
+		x = lerp(x, -1000, 0.08);
 	}
-	if (x <= -300) instance_destroy();
+	if (x <= -500) instance_destroy();
 }
 
 switch global.substate {
 	case SUBSTATE.DEFAULT:
 		if (!global.mid_transition && wraps && !alarms_set) {
 			if (parts_fixed >= parts_failed) {
+				global.money += 15;
+				audio_play_sound(snd_money, 1, false);
+				if (parts_failed == 0) {
+					global.money += 15;
+				}
+				global.death_timer += 10;
+				good_timer_done = true;
+			} else {
 				alarm[0] = 40;
-			} else alarm[1] = 40;
+			}
 			alarms_set = true;
 		}
 	break;

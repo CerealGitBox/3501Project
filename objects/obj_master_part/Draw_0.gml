@@ -14,7 +14,7 @@ switch global.substate {
 	if (point_in_rectangle(mouse_x, mouse_y,
 	(x-sprite_get_width(coll_sprite)/2)+x_off, y-sprite_get_height(coll_sprite)/2,
 	(x+sprite_get_width(coll_sprite)/2)+x_off, y+sprite_get_height(coll_sprite)/2)
-	&& spr_scale == 1) {
+	&& spr_scale >= 0.5) {
 		draw_sprite(border_sprite, 0, x, y);
 	}
 	break;
