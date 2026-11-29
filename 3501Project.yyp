@@ -298,6 +298,8 @@
     {"id":{"name":"spr_placeholder","path":"sprites/spr_placeholder/spr_placeholder.yy",},},
     {"id":{"name":"spr_play_button","path":"sprites/spr_play_button/spr_play_button.yy",},},
     {"id":{"name":"spr_retry_button","path":"sprites/spr_retry_button/spr_retry_button.yy",},},
+    {"id":{"name":"spr_sram_dialog","path":"sprites/spr_sram_dialog/spr_sram_dialog.yy",},},
+    {"id":{"name":"spr_sram_window","path":"sprites/spr_sram_window/spr_sram_window.yy",},},
     {"id":{"name":"spr_stamp","path":"sprites/spr_stamp/spr_stamp.yy",},},
     {"id":{"name":"spr_table","path":"sprites/spr_table/spr_table.yy",},},
     {"id":{"name":"spr_temp_title","path":"sprites/spr_temp_title/spr_temp_title.yy",},},
