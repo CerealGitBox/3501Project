@@ -7,26 +7,31 @@ if (good_timer_done) {
 
 switch global.substate {
 	case SUBSTATE.DEFAULT:
-		if (!global.mid_transition && wraps && !alarms_set) {
-			if (parts_fixed >= parts_failed) {
-				global.money += 15;
-				audio_play_sound(snd_money, 1, false);
-				if (parts_failed == 0) {
-					global.money += 15;
+		if (room == rm_main) {
+			if (!global.mid_transition && wraps && !alarms_set) {
+				if (parts_fixed >= parts_failed) {
+					audio_play_sound(snd_money, 1, false);
+					if (parts_failed == 0) {
+						global.money += parts_fixed * 20;
+					} else global.money += parts_fixed * 10;
+					global.death_timer += 10;
+					good_timer_done = true;
+				} else {
+					alarm[0] = 40;
 				}
-				global.death_timer += 10;
-				good_timer_done = true;
-			} else {
-				alarm[0] = 40;
+				alarms_set = true;
 			}
-			alarms_set = true;
 		}
 	break;
 	
 	case SUBSTATE.JOB_CHOSEN:
+		if (y < 280) {
+			y = lerp(y, 280, 0.5);
+		}
+		
 		if (point_in_rectangle(mouse_x, mouse_y, x, y,
 		sprite_get_width(pc_sprite)+x,
-		sprite_get_height(pc_sprite)+y)) {
+		sprite_get_height(pc_sprite)+y) && y >= 200) {
 			if (mouse_check_button_pressed(mb_left)) {
 				transition_start(rm_pc, sq_fadeout_white, sq_fadein_white);
 				zooming = true;

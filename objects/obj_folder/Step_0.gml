@@ -17,7 +17,6 @@ switch global.game_state {
 		}
 		
 		if (being_dragged && global.dragging_id == id) {
-			show_debug_message("Dragging ID: "+string(global.dragging_id));
 			x = mouse_x;
 			y = mouse_y;
 			
@@ -45,6 +44,7 @@ switch global.game_state {
 		
 		if (global.folder_open_id == id) {
 			open_spr_y = lerp(open_spr_y, 129, lerp_factor);
+			text_y = lerp(text_y, text_y_target, lerp_factor);
 			if (keyboard_check_pressed(vk_space)) {
 				x = 100;
 				y = 300;
@@ -55,6 +55,7 @@ switch global.game_state {
 			}
 		} else {
 			open_spr_y = lerp(open_spr_y, 1080, lerp_factor);
+			text_y = lerp(text_y, 1080, lerp_factor);
 		}
 		
 	break;

@@ -1,7 +1,10 @@
 switch global.substate {
 case SUBSTATE.IN_MINIGAME:
 	var _pc = instance_find(obj_pc, 0);
-	if (icp_state != ICP_STATE.OTHER) timer -= delta_time / 1000000
+	if (icp_state != ICP_STATE.OTHER) {
+		timer -= delta_time / 1000000
+		timebar_current = timer;
+	}
 		
 	switch icp_state {
 		case ICP_STATE.FETCH:
@@ -59,8 +62,8 @@ case SUBSTATE.IN_MINIGAME:
 					if (faulty) {
 						icp_state = ICP_STATE.OTHER;
 					} else {
-						icp_state = ICP_STATE.OTHER;
 						failed_minigame = true;
+						icp_state = ICP_STATE.OTHER;
 					}
 				}
 			}
@@ -69,18 +72,18 @@ case SUBSTATE.IN_MINIGAME:
 			button_y+sprite_get_height(spr_mg_button_no))) {
 				if (mouse_check_button_pressed(mb_left)) {
 					if (!faulty) {
-						show_debug_message("WON");
-						audio_play_sound(snd_mg_win, 1, false);
 						icp_state = ICP_STATE.OTHER;
 					} else {
-						icp_state = ICP_STATE.OTHER;
 						failed_minigame = true;
+						icp_state = ICP_STATE.OTHER;
 					}
 				}
 			}
 		break;
 		case ICP_STATE.OTHER:
 			if (!failed_minigame) {
+				show_debug_message("WON");
+				audio_play_sound(snd_mg_win, 1, false);
 				parent_part.broken = false;
 				_pc.parts_fixed++;
 				global.substate = SUBSTATE.IN_COMPUTER;

@@ -5,11 +5,11 @@
 parent_part = noone;
 
 bpm_list = [120, 140, 160, 180, 200];
-//target_bpm = bpm_list[global.level_number];
-target_bpm = bpm_list[0];
+total_list = [8, 8, 8, 12, 12];
+target_bpm = bpm_list[global.level_number];
 beat_interval = (time_bpm_to_seconds(target_bpm));
 
-total_beats = 8;
+total_beats = total_list[global.level_number];
 perfect_beats = 0;
 beats_hit = 0;
 beats_missed = 0;

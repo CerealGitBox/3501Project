@@ -53,6 +53,13 @@ level_timers = [10, 10, 8, 8, 5];
 	//timer per question
 timer = level_timers[global.level_number];
 
+timebar_x = 80;
+timebar_y = 140;
+timebar_w = 40;
+timebar_h = 240;
+timebar_current = timer;
+timebar_max = timebar_current;
+
 cache_xpos = 416;
 cache_ypos = [64, 64*2, 64*3, 64*4, 64*5, 64*6, 64*7, 64*8,
 64*9, 64*10, 64*11, 64*12, 64*13, 64*14, 64*15,];

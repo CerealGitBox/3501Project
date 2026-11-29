@@ -10,15 +10,14 @@ missing_range = ranges[global.level_number];
 missing_digits = irandom_range(1, missing_range);
 	//sets number of digits player must input
 	//there will always be at least 1 missing
+show_debug_message("MISSING DIGITS: "+string(missing_digits));
 
 bin_str1 = "";
 bin_str2 = "";
-for (var i = 0; i < 4; i++) {
-	var _rand1 = choose(0, 1);
-	bin_str1 += string(_rand1);
-	var _rand2 = choose(0, 1);
-	bin_str2 += string(_rand2);
-}
+var _d1 = irandom_range(0, 20);
+var _d2 = irandom_range(0, 20);
+bin_str1 = dec_to_bin(_d1, 8);
+bin_str2 = dec_to_bin(_d2, 8);
 
 operator = choose(0, 1); //0 = +, 1 = -
 dec_ans = 0;
@@ -51,50 +50,30 @@ switch missing_digits {
 		if (_temp_1o == bin_str2) bin_o_str2 = _1o;
 	break;
 	case 2:
-		var _1or2 = choose(1, 2);
-		//1 = both strings have 1 omission
-		//2 = one string has 2 omissions
-		switch _1or2 {
-			case 1:
-				var _1o_1 = choose(bin_str1, bin_str2);
-				var _1o_2 = "";
-				if (_1o_1 == bin_str1) _1o_2 = bin_str2;
-				if (_1o_1 == bin_str2) _1o_2 = bin_str1;
-				var _temp_1o_1 = _1o_1;
-				var _temp_1o_2 = _1o_2;
+		var _1o_1 = choose(bin_str1, bin_str2);
+		var _1o_2 = "";
+		if (_1o_1 == bin_str1) _1o_2 = bin_str2;
+		if (_1o_1 == bin_str2) _1o_2 = bin_str1;
+		var _temp_1o_1 = _1o_1;
+		var _temp_1o_2 = _1o_2;
 				
-				var _rpos_1o_1 = irandom_range(1, string_length(_1o_1));
-				var _rpos_1o_2 = irandom_range(1, string_length(_1o_2));
+		var _rpos_1o_1 = irandom_range(1, string_length(_1o_1));
+		var _rpos_1o_2 = irandom_range(1, string_length(_1o_2));
 				
-				array_push(omissions, string_char_at(_1o_1, _rpos_1o_1));
-				_1o_1 = string_delete(_1o_1, _rpos_1o_1, 1);
-				_1o_1 = string_insert("_", _1o_1, _rpos_1o_1);
-				array_push(omissions, string_char_at(_1o_2, _rpos_1o_2));
-				_1o_2 = string_delete(_1o_2, _rpos_1o_2, 1);
-				_1o_2 = string_insert("_", _1o_2, _rpos_1o_2);
+		array_push(omissions, string_char_at(_1o_1, _rpos_1o_1));
+		_1o_1 = string_delete(_1o_1, _rpos_1o_1, 1);
+		_1o_1 = string_insert("_", _1o_1, _rpos_1o_1);
+		array_push(omissions, string_char_at(_1o_2, _rpos_1o_2));
+		_1o_2 = string_delete(_1o_2, _rpos_1o_2, 1);
+		_1o_2 = string_insert("_", _1o_2, _rpos_1o_2);
 				
-				if (_temp_1o_1 == bin_str1) {
-					bin_o_str1 = _1o_1;
-					bin_o_str2 = _1o_2;
-				}
-				if (_temp_1o_1 == bin_str2) {
-					bin_o_str2 = _1o_1;
-					bin_o_str1 = _1o_2;
-				}
-			break;
-			case 2:
-				var _1o = choose(bin_str1, bin_str2);
-				var _temp_1o = _1o;
-				
-				var _rpos = irandom_range(1, string_length(_1o));
-				
-				array_push(omissions, string_char_at(_1o, _rpos));
-				_1o = string_delete(_1o, _rpos, 1);
-				_1o = string_insert("_", _1o, _rpos);
-		
-				if (_temp_1o == bin_str1) bin_o_str1 = _1o;
-				if (_temp_1o == bin_str2) bin_o_str2 = _1o;
-			break;
+		if (_temp_1o_1 == bin_str1) {
+			bin_o_str1 = _1o_1;
+			bin_o_str2 = _1o_2;
+		}
+		if (_temp_1o_1 == bin_str2) {
+			bin_o_str2 = _1o_1;
+			bin_o_str1 = _1o_2;
 		}
 	break;
 	case 3:
@@ -179,6 +158,13 @@ level_timers = [40, 35, 30, 25, 20];
 	//timer per sequence input
 timer = level_timers[global.level_number];
 if (missing_digits > 2) timer += 10;
+
+timebar_x = 80;
+timebar_y = 140;
+timebar_w = 40;
+timebar_h = 240;
+timebar_current = timer;
+timebar_max = timebar_current;
 
 keyboard_string = "";
 player_text = "";

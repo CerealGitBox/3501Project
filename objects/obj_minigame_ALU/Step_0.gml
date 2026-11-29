@@ -28,8 +28,9 @@ switch global.substate {
 	
 	if (!answers_inputted) {
 		if (timer > 0) {
-				timer -= delta_time / 1000000;
-			} else failed_minigame = true;
+			timer -= delta_time / 1000000;
+			timebar_current = timer;
+		} else failed_minigame = true;
 		
 			player_text = keyboard_string;
 			if (keyboard_check_pressed(vk_enter)) {

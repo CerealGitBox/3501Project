@@ -1,5 +1,5 @@
-if (global.substate == SUBSTATE.DEFAULT ||
-global.substate == SUBSTATE.JOB_CHOSEN) {
+if (room == rm_main && (global.substate == SUBSTATE.DEFAULT ||
+global.substate == SUBSTATE.JOB_CHOSEN)) {
 	draw_sprite(pc_sprite, 0, x, y);
 }
 

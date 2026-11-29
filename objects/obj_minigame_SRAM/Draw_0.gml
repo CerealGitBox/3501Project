@@ -16,3 +16,5 @@ switch global.substate {
 		}
 	break;
 }
+draw_healthbar(timebar_x, timebar_y, timebar_x+timebar_w, timebar_y+timebar_h,
+(timebar_current/timebar_max)*100, c_dkgray, c_white, c_white, 3, true, false);

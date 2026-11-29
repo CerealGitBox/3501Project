@@ -24,3 +24,5 @@ for (var i = 0; i < question_count; i++) {
 		draw_text_scribble(368, 532, "[fnt_pc][c_lime]"+string(player_text));
 	}
 }
+draw_healthbar(timebar_x, timebar_y, timebar_x+timebar_w, timebar_y+timebar_h,
+(timebar_current/timebar_max)*100, c_dkgray, c_white, c_white, 3, true, false);
