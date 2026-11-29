@@ -16,3 +16,7 @@ switch global.substate {
 		
 	break;
 }
+if (global.game_state == GAME_STATE.FAILED ||
+global.game_state == GAME_STATE.RESULTS) {
+	instance_destroy();
+}

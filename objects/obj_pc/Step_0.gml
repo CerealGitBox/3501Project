@@ -2,7 +2,10 @@ if (good_timer_done) {
 	if (x > -1000) {
 		x = lerp(x, -1000, 0.08);
 	}
-	if (x <= -500) instance_destroy();
+	if (x <= -500) {
+		global.hint_active = false;
+		instance_destroy();
+	}
 }
 
 switch global.substate {
@@ -73,4 +76,9 @@ switch global.substate {
 		}
 		if (!global.mid_transition) cpu_scale = lerp(cpu_scale, 1, 0.1);
 	break;
+}
+
+if (global.game_state == GAME_STATE.FAILED ||
+global.game_state == GAME_STATE.RESULTS) {
+	instance_destroy();
 }

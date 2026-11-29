@@ -31,6 +31,7 @@ enum TUTORIAL_STATE {
 	END
 };
 tuto_state = TUTORIAL_STATE.START;
+global.hint_active = false;
 
 enum SUBSTATE {
 	DEFAULT,		//player is not doing anything
@@ -96,8 +97,6 @@ money_reqs = [50, 70, 90, 120, 200];
 global.money_req = money_reqs[global.level_number];
 global.saved_money = 0;
 won_level = false;
-
-//go_button_spawned = false;
 
 global.game_finished = false;
 	//flag to check if player has completed the whole game

@@ -89,7 +89,8 @@ switch global.game_state {
 				if (!first_folder_spawned) {
 					instance_create_layer(0, 0, "Instances", obj_folder_handler);
 					instance_create_layer(103, 798, "Instances", obj_folder);
-					go_button_spawned = false;
+					instance_create_layer(1920, 656, "Instances", obj_phone);
+					show_debug_message("PHONE SPAWNED");
 					first_folder_spawned = true;
 				}
 			}

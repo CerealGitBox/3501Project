@@ -1,4 +1,4 @@
-if (point_in_rectangle(mouse_y, mouse_y, x, y,
+if (point_in_rectangle(mouse_x, mouse_y, x, y,
 x+sprite_get_width(spr_go_button), y+sprite_get_height(spr_go_button))) {
 	var _con = instance_find(obj_game_controller, 0);
 	if (mouse_check_button_pressed(mb_left)) {

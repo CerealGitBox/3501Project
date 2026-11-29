@@ -30,8 +30,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_go_button",
-    "path":"sprites/spr_go_button/spr_go_button.yy",
+    "name":"spr_retry_button",
+    "path":"sprites/spr_retry_button/spr_retry_button.yy",
   },
   "spriteMaskId":null,
   "visible":true,

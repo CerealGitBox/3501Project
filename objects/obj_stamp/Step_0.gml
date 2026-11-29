@@ -12,7 +12,7 @@ sprite_get_width(spr_stamp)+x, sprite_get_height(spr_stamp)+y)) {
 		for (var i = 0; i < array_length(global.part_list); i++) {
 			show_debug_message(string(global.part_list[i])+" ");
 		}
-		instance_destroy(global.folder_open_id);
+		instance_destroy(parent_folder);
 		instance_destroy();
 	}
 } else hovering = false;
