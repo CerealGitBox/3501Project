@@ -10,7 +10,9 @@ enum GAME_STATE {
 	LEVEL_SELECT,	//selecting levels on the title screen
 	INTRO,			//sequence played when starting a new game
 	TUTORIAL,		//ditto above
-	LEVEL,
+	LEVEL,			//levels 1-5
+	FAILED,			//failed a level
+	RESULTS,		//results screen after level is finished
 	ENDING,			//sequence played when level 5 is completed
 	FREEPLAY		//unlockable mode, no time limits or objectives
 };
@@ -46,7 +48,7 @@ global.level_timers = [
 ];
 	//array containing the values which the death timer will be set each level
 
-global.death_timer = global.level_timers[0];
+global.death_timer = global.level_timers[global.level_number];
 	//if the death timer reaches 0, the player fails the level and must restart
 	//every time a minigame is failed, 15 seconds is subtracted from the timer
 timebar_current = global.death_timer;
@@ -66,6 +68,7 @@ global.max_parts = [2, 3, 3, 4, 5];
 
 //spawn flags
 intro_box_spawned = false;
+tuto_box_spawned = false;
 first_folder_spawned = false;
 pc_spawned = false;
 minigame_spawned = false;
@@ -79,7 +82,10 @@ global.money = 0;
 	//every failed minigame halves money
 money_reqs = [50, 70, 90, 120, 200];
 global.money_req = money_reqs[global.level_number];
+global.saved_money = 0;
 won_level = false;
+
+//go_button_spawned = false;
 
 global.game_finished = false;
 	//flag to check if player has completed the whole game

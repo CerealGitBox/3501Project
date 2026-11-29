@@ -5,6 +5,7 @@ switch global.substate {
 		if (!answers_submitted) {
 			if (timer > 0) {
 				timer -= delta_time / 1000000;
+				timebar_current = timer;
 			} else failed_minigame = true;
 		}
 		
@@ -14,6 +15,7 @@ switch global.substate {
 			yes_button_x+sprite_get_width(spr_mg_button_yes),
 			button_y+sprite_get_height(spr_mg_button_yes))) {
 				if (mouse_check_button_pressed(mb_left)) {
+					timer = level_timers[global.level_number];
 					array_push(player_answers, questions[questions_answered]);
 					questions_answered++;
 				}
@@ -23,6 +25,7 @@ switch global.substate {
 			no_button_x+sprite_get_width(spr_mg_button_no),
 			button_y+sprite_get_height(spr_mg_button_no))) {
 				if (mouse_check_button_pressed(mb_left)) {
+					timer = level_timers[global.level_number];
 					array_push(player_answers, "NULL");
 					questions_answered++;
 				}

@@ -19,41 +19,62 @@ switch global.game_state {
 	case GAME_STATE.INTRO:
 		if (!global.mid_transition) {
 			if (!intro_box_spawned) {
-				make_textbox(global.intro_text, 0, 1, snd_bonzi_txt);
+				make_textbox(global.intro_text, 0, 8, snd_bonzi_txt);
 				intro_box_spawned = true;
 			}
-			if (!instance_exists(obj_textbox) && intro_box_spawned)
-				global.game_state = GAME_STATE.LEVEL; //!!this should be TUTORIAL by default
+			if (!instance_exists(obj_textbox) && intro_box_spawned) {
+				global.game_state = GAME_STATE.TUTORIAL; //!!this should be TUTORIAL by default
+			}
+		}
+	break;
+	
+	case GAME_STATE.TUTORIAL:
+		if (!tuto_box_spawned) {
+				make_textbox(global.tutorial_text, 0, 23, snd_bonzi_txt);
+			tuto_box_spawned = true;
+		}
+		if (!instance_exists(obj_textbox) && intro_box_spawned) {
+			global.game_state = GAME_STATE.LEVEL;
 		}
 	break;
 	
 	case GAME_STATE.LEVEL:
-		if (global.death_timer > 0 && !won_level) {
+		if (global.death_timer > 0) {
 			global.death_timer -= delta_time / 1000000;
 			timebar_current = global.death_timer;
 		} else {
 			show_debug_message("GAME OVER");
-			transition_start(rm_title, sq_fadeout, sq_fadein);
+			transition_start(rm_fail, sq_fadeout, sq_fadein);
+			global.game_state = GAME_STATE.FAILED;
 		}
 		
 		if (global.money >= money_reqs[global.level_number]) {
 			won_level = true;
 		}
 		
+		if (won_level) {
+			transition_start(rm_results, sq_fadeout, sq_fadein);
+			global.game_state = GAME_STATE.RESULTS;
+		}
+		
 		switch global.substate {
 		case SUBSTATE.DEFAULT:
-			timer_y = lerp(timer_y, 100, 0.1);
-			timebar_y = lerp(timebar_y, 40, 0.1);
-			back_main_spawned = false;
-			if (!first_folder_spawned) {
-				instance_create_layer(103, 798, "Instances", obj_folder);
-				first_folder_spawned = true;
+			if (room == rm_main) {
+				timer_y = lerp(timer_y, 100, 0.1);
+				timebar_y = lerp(timebar_y, 40, 0.1);
+				back_main_spawned = false;
+				if (!first_folder_spawned) {
+					instance_create_layer(0, 0, "Instances", obj_folder_handler);
+					instance_create_layer(103, 798, "Instances", obj_folder);
+					go_button_spawned = false;
+					first_folder_spawned = true;
+				}
 			}
 		break;
 		
 		case SUBSTATE.JOB_CHOSEN:
 			if (!pc_spawned) {
-				instance_create_layer(720, 330, "Instances", obj_pc);
+				instance_create_layer(720, -500, "Instances", obj_pc);
 				pc_spawned = true;
 			}
 			if (room == rm_pc) {
@@ -94,5 +115,14 @@ switch global.game_state {
 		break;
 		
 		}
+	break;
+	
+	case GAME_STATE.RESULTS:
+		/*
+		if (!go_button_spawned) {
+			instance_create_layer(752, 600, "Instances", obj_go_button);
+			go_button_spawned = true;
+		}
+		*/
 	break;
 }

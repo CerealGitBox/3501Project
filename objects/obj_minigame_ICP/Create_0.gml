@@ -11,9 +11,16 @@
 
 parent_part = noone;
 
-level_timers = [10, 10, 8, 8, 5];
+level_timers = [40, 10, 8, 8, 5];
 var _fps = game_get_speed(gamespeed_fps);
 timer = _fps * level_timers[global.level_number];
+
+timebar_x = 80;
+timebar_y = 140;
+timebar_w = 40;
+timebar_h = 240;
+timebar_current = timer;
+timebar_max = timebar_current;
 
 hex_list = [];
 for (var i = 0; i < 8; i++) {
@@ -47,10 +54,7 @@ array_push(dec_answers, dec_p1, dec_p2);
 show_debug_message("Dec1: "+string(dec_p1)+", Dec2: "+string(dec_p2));
 
 dec_ans = 0;
-operator = choose(true, false);
-if (operator) {
-	dec_ans = dec_p1 + dec_p2;
-} else dec_ans = dec_p1 - dec_p2;
+dec_ans = dec_p1 + dec_p2;
 
 binary_p1 = dec_to_bin(dec_p1, 8);
 binary_p2 = dec_to_bin(dec_p2, 8);

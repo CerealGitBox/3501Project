@@ -1,7 +1,4 @@
-var _op = "";
-if (operator) {
-	_op = " + "
-} else _op = " - ";
+var _op = " + ";
 switch global.substate {
 case SUBSTATE.IN_MINIGAME:
 	
@@ -28,3 +25,5 @@ case SUBSTATE.IN_MINIGAME:
 	
 break;
 }
+draw_healthbar(timebar_x, timebar_y, timebar_x+timebar_w, timebar_y+timebar_h,
+(timebar_current/timebar_max)*100, c_dkgray, c_white, c_white, 3, true, false);
