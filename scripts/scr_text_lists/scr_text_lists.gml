@@ -96,7 +96,7 @@ global.InsDec_text = [
 ];
 
 global.SRAM_text = [
-"My computer has the memory of a goldfish. I can't remember what I opened two seconds ago.\n",
+"My computer has the memory of a goldfish. It can't remember what I opened two seconds ago.\n",
 "My computer is having trouble recalling what I did recently. When I go back to a tab I was using, everything just starts over.\n",
 "I updated a file on my PC with some new code, but when I open it, it keeps recalling the old version like it never updated. Help!\n",
 "My computer INSISTS that it knows the file that I just edited, but when I try to reopen it, it just shows me a file I didn't even ask for. Why does this happen?\n",
