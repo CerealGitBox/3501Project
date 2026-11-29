@@ -13,6 +13,7 @@ switch global.game_state {
 		
 		draw_text_scribble(1700, 16, "[fnt_main][c_green]$"+string(global.money));
 	break;
+	
 	case GAME_STATE.TITLE:
 		if (global.game_finished) {
 			draw_sprite(spr_complete_star, 0, 40, 850);

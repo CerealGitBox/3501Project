@@ -14,3 +14,5 @@ box_subimg = 0;
 
 typist = scribble_typist();
 typist.in(0.5, 0);
+
+box_alpha = 1;

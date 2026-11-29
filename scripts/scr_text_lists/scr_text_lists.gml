@@ -20,25 +20,38 @@ global.intro_text = [ //8
 ];
 
 global.tutorial_text = [ //23
+//0-2
 "This job involves repairing CPUs.",
 "You can think of it as the brain of your computer.",
 "This department specializes in 5 main parts:",
+
+//3-5
 "The ALU (arithmetic logic unit)",
 "This part's responsible for all the math that goes on in your computer.",
 "If your assignment folders mention anything about calculations being off, give the ALU a look.",
+
+//6-8
 "The Clock",
 "This part keeps the CPU synchronized.",
 "If you get reports of lag or anything to do with time, check the Clock.",
+
+//9-12
 "The ICP (instruction control pipeline)",
 "This part is split into 4 stages:",
 "Fetching data, decoding the data, executing the data, and writing the data back.",
 "If you get any mentions of programs not executing properly, check the ICP.",
+
+//13-15
 "The Instruction Decoder",
 "This part of the CPU is responsible for decoding internal CPU instructions.",
 "If you see mentions of lag, it's likely the fault of the ID.",
+
+//16-18
 "SRAM (static random access memory)",
 "This part is an ultra-fast memory storage for frequently accessed CPU data.",
 "If you get reports of missing data, check the cache in SRAM.",
+
+//19-23
 "And that's all there is to know!",
 "You can check the layout of the CPU and its parts at any time with your 'F' key.",
 "If you REALLY get in a bind and need to know what parts to fix, call me over with your phone.",

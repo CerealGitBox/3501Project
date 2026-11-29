@@ -20,6 +20,18 @@ global.level_number = 0;
 	//track what level the player is on
 	//0 = level 1, 1 = level 2, etc, max of 4
 
+enum TUTORIAL_STATE {
+	START,
+	IN_PC,
+	ALU,
+	CLOCK,
+	ICP,
+	ID,
+	SRAM,
+	END
+};
+tuto_state = TUTORIAL_STATE.START;
+
 enum SUBSTATE {
 	DEFAULT,		//player is not doing anything
 	JOB_CHOSEN,		//player has selected a paper but not gone into the computer yet

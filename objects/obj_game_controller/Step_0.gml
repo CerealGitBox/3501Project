@@ -33,6 +33,29 @@ switch global.game_state {
 				make_textbox(global.tutorial_text, 0, 23, snd_bonzi_txt);
 			tuto_box_spawned = true;
 		}
+		
+		var _tbox = instance_find(obj_textbox, 0);
+		switch tuto_state {
+			case TUTORIAL_STATE.START:
+				if (_tbox.text_i == 3) tuto_state = TUTORIAL_STATE.ALU;
+			break;
+			case TUTORIAL_STATE.ALU:
+				if (_tbox.text_i == 6) tuto_state = TUTORIAL_STATE.CLOCK;
+			break;
+			case TUTORIAL_STATE.CLOCK:
+				if (_tbox.text_i == 9) tuto_state = TUTORIAL_STATE.ICP;
+			break;
+			case TUTORIAL_STATE.ICP:
+				if (_tbox.text_i == 13) tuto_state = TUTORIAL_STATE.ID;
+			break;
+			case TUTORIAL_STATE.ID:
+				if (_tbox.text_i == 16) tuto_state = TUTORIAL_STATE.SRAM;
+			break;
+			case TUTORIAL_STATE.SRAM:
+				if (_tbox.text_i == 19) tuto_state = TUTORIAL_STATE.END;
+			break;
+		}
+		
 		if (!instance_exists(obj_textbox) && intro_box_spawned) {
 			global.game_state = GAME_STATE.LEVEL;
 		}
