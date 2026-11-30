@@ -25,8 +25,11 @@ case SUBSTATE.IN_MINIGAME:
 		break;
 		case ICP_STATE.DECODE:
 			player_text = keyboard_string;
-			if (keyboard_check_pressed(vk_enter) && string_length(player_text > 0)) {
-				if (real(player_text) == dec_answers[answers_submitted]) {
+			if (keyboard_check_pressed(vk_enter) && string_length(player_text) > 0) {
+				//typed text that isn't a number counts as a wrong answer instead of crashing
+				var _num = undefined;
+				try { _num = real(player_text); } catch (_e) { _num = undefined; }
+				if (_num != undefined && _num == dec_answers[answers_submitted]) {
 					answers_submitted++;
 					player_text = "";
 					keyboard_string = "";
@@ -42,7 +45,7 @@ case SUBSTATE.IN_MINIGAME:
 		break;
 		case ICP_STATE.EXECUTE:
 			player_text = keyboard_string;
-			if (keyboard_check_pressed(vk_enter) && string_length(player_text > 0)) {
+			if (keyboard_check_pressed(vk_enter) && string_length(player_text) > 0) {
 				if (player_text == string(dec_ans)) {
 					player_text = "";
 					keyboard_string = "";
