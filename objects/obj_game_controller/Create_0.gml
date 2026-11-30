@@ -85,6 +85,7 @@ pc_spawned = false;
 minigame_spawned = false;
 all_parts_fixed = true;
 back_main_spawned = false;
+mus_set = false;
 //resetting these flags is handled internally within the substate switch case
 
 global.money = 0;

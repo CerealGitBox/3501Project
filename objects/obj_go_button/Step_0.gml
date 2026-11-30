@@ -5,6 +5,7 @@ if (room == rm_results && !global.mid_transition) {
 if (point_in_rectangle(mouse_x, mouse_y, x, y,
 x+sprite_get_width(spr_go_button), y+sprite_get_height(spr_go_button))) {
 	var _con = instance_find(obj_game_controller, 0);
+	var _mus = instance_find(obj_music_controller, 0);
 	if (mouse_check_button_pressed(mb_left)) {
 		if (global.level_number <= 3) {
 			global.level_number++;
@@ -18,6 +19,8 @@ x+sprite_get_width(spr_go_button), y+sprite_get_height(spr_go_button))) {
 			_con.first_folder_spawned = false;
 			_con.parts_fixed = 0;
 			_con.parts_broken = 0;
+			audio_sound_gain(_mus.current, 0, false);
+			_mus.music_playing = false;
 			transition_start(rm_main, sq_fadeout, sq_fadein);
 		} else {
 			global.game_finished = true;

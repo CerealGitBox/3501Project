@@ -23,3 +23,5 @@ retry_col = make_color_rgb(150, 150, 150);
 retry_hover = false;
 retry_w = 120;	//updated in Draw once the text size is known
 retry_h = 50;
+
+audio_play_sound(snd_failed_game, 1, false);

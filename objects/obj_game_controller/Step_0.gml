@@ -1,3 +1,4 @@
+var _mus = instance_find(obj_music_controller, 0);
 if (global.substate == SUBSTATE.IN_COMPUTER ||
 global.substate == SUBSTATE.IN_MINIGAME) {
 	if (point_in_rectangle(mouse_x, mouse_y, 750, 0, 1150, 100)) {
@@ -99,6 +100,7 @@ switch global.game_state {
 					instance_create_layer(1920, 656, "Instances", obj_phone);
 					show_debug_message("PHONE SPAWNED");
 					first_folder_spawned = true;
+					mus_set = false;
 				}
 			}
 		break;
@@ -149,11 +151,10 @@ switch global.game_state {
 	break;
 	
 	case GAME_STATE.RESULTS:
-		/*
-		if (!go_button_spawned) {
-			instance_create_layer(752, 600, "Instances", obj_go_button);
-			go_button_spawned = true;
+		if (!mus_set) {
+			audio_sound_gain(_mus.current, 0, 100);
+			_mus.music_playing = false;
+			mus_set = true;
 		}
-		*/
 	break;
 }
