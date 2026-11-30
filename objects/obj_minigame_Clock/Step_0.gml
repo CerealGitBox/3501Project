@@ -1,15 +1,49 @@
+//TEST MODE (only when the main game isn't running): keys 1-5 pick the level,
+//R or Enter replays after a round ends
+if (test_mode) {
+	if (test_result != "") {
+		if (keyboard_check_pressed(ord("R")) || keyboard_check_pressed(vk_enter)) room_restart();
+		else {
+			for (var _k = 1; _k <= 5; _k++) {
+				if (keyboard_check_pressed(ord(string(_k)))) { global.level_number = _k - 1; room_restart(); }
+			}
+		}
+		exit; //round is over: freeze the minigame
+	}
+	for (var _k = 1; _k <= 5; _k++) {
+		if (keyboard_check_pressed(ord(string(_k)))) {
+			global.level_number = _k - 1;
+			room_restart();
+			exit;
+		}
+	}
+}
+
 switch global.substate {
 case SUBSTATE.IN_MINIGAME:
 	var _pc = instance_find(obj_pc, 0);
 	var _dt = delta_time / 1000000;
 
 	if (!failed_minigame) {
-		tracer_x += tracer_speed * _dt;
-		if (tracer_x > box_x + box_w) {
-			tracer_x = box_x;
+		//UI: the trace makes two sweeps timed to the beats (instead of wrapping forever).
+		//Sweep 1 = the game's pulses (listen + countdown), sweep 2 = the beats the player taps.
+		//Each one reaches the right edge half a beat after its last beat; the second one stops there.
+		sweep_time += _dt;
+		var _len1 = (preview_total + countdown_total + 0.5) * beat_interval;
+		var _len2 = total_beats * beat_interval;
+		var _len = (sweep_num == 1) ? _len1 : _len2;
+		if (sweep_num == 1 && sweep_time >= _len1) {
+			sweep_num = 2;
+			sweep_time -= _len1;
+			_len = _len2;
+			tracer_prev_x = [];
+			tracer_prev_y = [];
 		}
-		array_push(tracer_prev_x, tracer_x);
-		array_push(tracer_prev_y, tracer_y);
+		tracer_x = box_x + box_w * min(sweep_time / _len, 1);
+		if (sweep_time <= _len) {
+			array_push(tracer_prev_x, tracer_x);
+			array_push(tracer_prev_y, tracer_y);
+		}
 	}
 
 	//preview
@@ -41,16 +75,10 @@ case SUBSTATE.IN_MINIGAME:
 			tracer_jump_height_current = tracer_jump_height;
 			tracer_jump_timer = tracer_jump_duration;
 			
-			switch (countdown_beat) {
-				case 1:
-					countdown_text = "3";
-				break;
-				case 2:
-					countdown_text = "2";
-				break;
-				case 3:
-					countdown_text = "1";
-				break;
+			//count down on every countdown beat (3-2-1 on levels 1-3, 5-4-3-2-1 on levels 4-5);
+			//the last countdown beat shows GO! below
+			if (countdown_beat < countdown_total) {
+				countdown_text = string(countdown_total - countdown_beat);
 			}
 			if (countdown_beat >= countdown_total) {
 				checking_bpm = true;
@@ -105,6 +133,7 @@ case SUBSTATE.IN_MINIGAME:
 			if (beats_missed < 2) {
 				show_debug_message("WON");
 				audio_play_sound(snd_mg_win, 1, false);
+				if (test_mode) { test_finish("PASSED (level " + string(global.level_number + 1) + ")"); exit; }
 				parent_part.broken = false;
 				_pc.parts_fixed++;
 				global.substate = SUBSTATE.IN_COMPUTER;
@@ -126,6 +155,7 @@ case SUBSTATE.IN_MINIGAME:
 	if (failed_minigame) {
 		show_debug_message("FAILED");
 		audio_play_sound(snd_mg_failed, 1, false);
+		if (test_mode) { test_finish("FAILED - 2 missed beats (level " + string(global.level_number + 1) + ")"); exit; }
 		parent_part.broken = false;
 		parent_part.failed = true;
 		_pc.parts_failed++;
