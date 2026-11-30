@@ -11,7 +11,7 @@ switch global.game_state {
 		(timebar_current/timebar_max)*100,
 		c_gray, c_red, c_white, 0, true, false);
 		
-		draw_text_scribble(1700, 16, "[fnt_main][c_green]$"+string(global.money)+"/$"+string(global.money_req[global.level_number]));
+		draw_text_scribble(1700, 16, "[fnt_main][c_green]$"+string(global.money)+"/$"+string(global.money_req));
 	break;
 	
 	case GAME_STATE.TITLE:
