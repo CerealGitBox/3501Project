@@ -5,7 +5,7 @@
 
 parent_part = noone;
 
-ranges = [2, 2, 3, 3, 4];
+ranges = [1, 1, 1, 1, 1];
 missing_range = ranges[global.level_number];
 missing_digits = irandom_range(1, missing_range);
 	//sets number of digits player must input
