@@ -5,6 +5,21 @@
 
 parent_part = noone;
 
+//TEST MODE: lets this minigame run on its own in a test room (no main game running).
+//When a round ends the result shows on screen: R or Enter replays, 1-5 picks the level.
+//(Level keys only work on the result screen.)
+//Has no effect during the real game.
+test_mode = !instance_exists(obj_game_controller);
+if (test_mode) {
+	global.substate = SUBSTATE.IN_MINIGAME;
+	if (!variable_global_exists("level_number")) global.level_number = 0;
+	randomize();
+}
+test_result = "";
+test_finish = function(_msg) {
+	test_result = _msg; //shown by Draw; no pop-up (pop-ups break in the browser)
+};
+
 ranges = [1, 1, 1, 1, 1];
 missing_range = ranges[global.level_number];
 missing_digits = irandom_range(1, missing_range);
@@ -174,3 +189,20 @@ submitted_count = 0;
 answers_compared = false;
 
 failed_minigame = false;
+
+//UI layout: InsDecoder.exe window (spr_insdec_window), binary written as column addition
+window_x = 340;
+window_y = 125;
+bit_x0 = 680;  //left edge of the first bit column
+bit_w = 80;    //width of one bit column
+row1_y = window_y + 230;
+row2_y = window_y + 360;
+sum_line_y = window_y + 430;
+result_y = window_y + 510;
+bit_scale = 1.1;
+ui_green = make_color_rgb(120, 255, 170);
+ui_label = make_color_rgb(0, 170, 90);
+ui_row_bg = make_color_rgb(13, 58, 28);
+ui_amber = make_color_rgb(255, 200, 0);
+ui_amber_dim = make_color_rgb(120, 95, 0);
+ui_amber_bg = make_color_rgb(74, 58, 0);

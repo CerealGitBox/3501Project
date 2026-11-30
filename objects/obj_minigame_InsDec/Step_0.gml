@@ -1,3 +1,15 @@
+//TEST MODE (only when the main game isn't running): after a round ends,
+//R or Enter replays and 1-5 picks the level
+if (test_mode && test_result != "") {
+	if (keyboard_check_pressed(ord("R")) || keyboard_check_pressed(vk_enter)) room_restart();
+	else {
+		for (var _k = 1; _k <= 5; _k++) {
+			if (keyboard_check_pressed(ord(string(_k)))) { global.level_number = _k - 1; room_restart(); }
+		}
+	}
+	exit; //round is over: freeze the minigame
+}
+
 switch global.substate {
 	case SUBSTATE.IN_MINIGAME:
 		var _pc = instance_find(obj_pc, 0);
@@ -48,6 +60,7 @@ switch global.substate {
 		if (answers_compared && !failed_minigame) {
 			show_debug_message("MINIGAME WON");
 			audio_play_sound(snd_mg_win, 1, false);
+			if (test_mode) { test_finish("PASSED (level " + string(global.level_number + 1) + ")"); exit; }
 			parent_part.broken = false;
 			_pc.parts_fixed++;
 			global.substate = SUBSTATE.IN_COMPUTER;
@@ -56,6 +69,12 @@ switch global.substate {
 		
 		if (failed_minigame) {
 			audio_play_sound(snd_mg_failed, 1, false);
+			if (test_mode) {
+				var _bits = "";
+				for (var _i = 0; _i < array_length(omissions); _i++) _bits += omissions[_i] + " ";
+				test_finish("FAILED (level " + string(global.level_number + 1) + ") - the missing bit was " + _bits);
+				exit;
+			}
 			parent_part.broken = false;
 			parent_part.failed = true;
 			_pc.parts_failed++;

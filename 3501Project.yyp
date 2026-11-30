@@ -275,6 +275,7 @@
     {"id":{"name":"spr_folder","path":"sprites/spr_folder/spr_folder.yy",},},
     {"id":{"name":"spr_go_button","path":"sprites/spr_go_button/spr_go_button.yy",},},
     {"id":{"name":"spr_icp_window","path":"sprites/spr_icp_window/spr_icp_window.yy",},},
+    {"id":{"name":"spr_insdec_window","path":"sprites/spr_insdec_window/spr_insdec_window.yy",},},
     {"id":{"name":"spr_mg_button_no","path":"sprites/spr_mg_button_no/spr_mg_button_no.yy",},},
     {"id":{"name":"spr_mg_button_yes","path":"sprites/spr_mg_button_yes/spr_mg_button_yes.yy",},},
     {"id":{"name":"spr_part_ALU_border","path":"sprites/spr_part_ALU_border/spr_part_ALU_border.yy",},},
