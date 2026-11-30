@@ -19,7 +19,8 @@ switch global.game_state {
 	case GAME_STATE.INTRO:
 		if (!global.mid_transition) {
 			if (!intro_box_spawned) {
-				make_textbox(global.intro_text, 0, 8, snd_bonzi_txt);
+				make_textbox(global.intro_text, 0, 8, snd_talk_txt);
+				instance_create_layer(0, 0, "Instances", obj_elfguy);
 				intro_box_spawned = true;
 			}
 			if (!instance_exists(obj_textbox) && intro_box_spawned) {
@@ -30,7 +31,8 @@ switch global.game_state {
 	
 	case GAME_STATE.TUTORIAL:
 		if (!tuto_box_spawned) {
-				make_textbox(global.tutorial_text, 0, 23, snd_bonzi_txt);
+				make_textbox(global.tutorial_text, 0, 23, snd_talk_txt);
+				instance_create_layer(0, 0, "Instances", obj_elfguy);
 			tuto_box_spawned = true;
 		}
 		
