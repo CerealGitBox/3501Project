@@ -12,9 +12,7 @@ enum GAME_STATE {
 	TUTORIAL,		//ditto above
 	LEVEL,			//levels 1-5
 	FAILED,			//failed a level
-	RESULTS,		//results screen after level is finished
-	ENDING,			//sequence played when level 5 is completed
-	FREEPLAY		//unlockable mode, no time limits or objectives
+	RESULTS		//results screen after level is finished
 };
 global.level_number = 0;
 	//track what level the player is on
@@ -97,6 +95,9 @@ money_reqs = [50, 70, 90, 120, 200];
 global.money_req = money_reqs[global.level_number];
 global.saved_money = 0;
 won_level = false;
+
+parts_fixed = 0;
+parts_broken = 0;
 
 global.game_finished = false;
 	//flag to check if player has completed the whole game

@@ -2,9 +2,9 @@
   "$GMSprite":"v2",
   "%Name":"spr_go_button",
   "bboxMode":0,
-  "bbox_bottom":274,
+  "bbox_bottom":219,
   "bbox_left":0,
-  "bbox_right":415,
+  "bbox_right":357,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -16,7 +16,7 @@
   ],
   "gridX":0,
   "gridY":0,
-  "height":275,
+  "height":220,
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"a9ac01c5-eb4e-46b3-9783-6c29484ff445","blendMode":0,"displayName":"default","isLocked":false,"name":"a9ac01c5-eb4e-46b3-9783-6c29484ff445","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
@@ -86,5 +86,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":416,
+  "width":358,
 }
