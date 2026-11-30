@@ -52,10 +52,10 @@ global.part_list = [];
 
 global.level_timers = [
 60 * 4,		//4 minutes
-60 * 3,		//3 minutes
-60 * 2,		//2 minutes
-60 * 3,		//2 minutes
-60 * 4		//3 minutes
+60 * 4,		//4 minutes
+60 * 4,		//4 minutes
+60 * 4,		//4 minutes
+60 * 4		//4 minutes
 ];
 	//array containing the values which the death timer will be set each level
 
