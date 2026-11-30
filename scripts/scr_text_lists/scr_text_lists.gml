@@ -33,18 +33,18 @@ global.tutorial_text = [ //23
 //6-8
 "The Clock",
 "This part keeps the CPU synchronized.",
-"If you get reports of lag or anything to do with time, check the Clock.",
+"If you get reports about things running too fast or slow, out of rhythm, or damage from overclocking, check the Clock.",
 
 //9-12
 "The ICP (instruction control pipeline)",
 "This part is split into 4 stages:",
 "Fetching data, decoding the data, executing the data, and writing the data back.",
-"If you get any mentions of programs not executing properly, check the ICP.",
+"If you get any mentions of programs not executing properly or skipping steps, check the ICP.",
 
 //13-15
 "The Instruction Decoder",
 "This part of the CPU is responsible for decoding internal CPU instructions.",
-"If you see mentions of lag, it's likely the fault of the ID.",
+"If you see mentions of lag or executing incorrect instructions, it's likely the fault of the ID.",
 
 //16-18
 "SRAM (static random access memory)",
