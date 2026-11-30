@@ -69,8 +69,7 @@ ui_dim = make_color_rgb(46, 107, 68);
 ui_row_bg = make_color_rgb(13, 58, 28);
 
 level_timers = [10, 10, 8, 8, 5];
-var _fps = game_get_speed(gamespeed_fps);
-timer = _fps * level_timers[global.level_number];
+timer = level_timers[global.level_number];
 
 timebar_x = 80;
 timebar_y = 140;

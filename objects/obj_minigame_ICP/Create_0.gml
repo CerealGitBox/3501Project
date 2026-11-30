@@ -12,8 +12,7 @@
 parent_part = noone;
 
 level_timers = [40, 10, 8, 8, 5];
-var _fps = game_get_speed(gamespeed_fps);
-timer = _fps * level_timers[global.level_number];
+timer = level_timers[global.level_number];
 
 timebar_x = 80;
 timebar_y = 140;

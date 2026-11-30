@@ -14,7 +14,7 @@ case SUBSTATE.IN_MINIGAME:
 					if (point_in_rectangle(mouse_x, mouse_y,
 					hex_x_pos[hex_index], hex_y_pos[hex_index],
 					hex_x_pos[hex_index]+hex_w, hex_y_pos[hex_index]+hex_h)) {
-						timer = game_get_speed(gamespeed_fps) * level_timers[global.level_number];
+						timer = level_timers[global.level_number];
 						icp_state = ICP_STATE.DECODE;
 					} else {
 						icp_state = ICP_STATE.OTHER;
@@ -31,7 +31,7 @@ case SUBSTATE.IN_MINIGAME:
 					player_text = "";
 					keyboard_string = "";
 					if (answers_submitted >= array_length(dec_answers)) {
-						timer = game_get_speed(gamespeed_fps) * level_timers[global.level_number];
+						timer = level_timers[global.level_number];
 						icp_state = ICP_STATE.EXECUTE;
 					}
 				} else {
@@ -46,7 +46,7 @@ case SUBSTATE.IN_MINIGAME:
 				if (player_text == string(dec_ans)) {
 					player_text = "";
 					keyboard_string = "";
-					timer = game_get_speed(gamespeed_fps) * level_timers[global.level_number];
+					timer = level_timers[global.level_number];
 					icp_state = ICP_STATE.WRITE;
 				} else {
 					icp_state = ICP_STATE.OTHER;

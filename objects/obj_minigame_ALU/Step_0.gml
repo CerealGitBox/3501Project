@@ -53,6 +53,7 @@ switch global.substate {
 						if (wrong_count >= 2) failed_minigame = true;
 					}
 					submitted_count++;
+					timer = level_timers[global.level_number];
 					keyboard_string = "";
 					player_text = "";
 				}
