@@ -263,6 +263,7 @@
     {"id":{"name":"spr_bg_mg","path":"sprites/spr_bg_mg/spr_bg_mg.yy",},},
     {"id":{"name":"spr_bg_normal","path":"sprites/spr_bg_normal/spr_bg_normal.yy",},},
     {"id":{"name":"spr_bg_pc","path":"sprites/spr_bg_pc/spr_bg_pc.yy",},},
+    {"id":{"name":"spr_clock_window","path":"sprites/spr_clock_window/spr_clock_window.yy",},},
     {"id":{"name":"spr_complete_star","path":"sprites/spr_complete_star/spr_complete_star.yy",},},
     {"id":{"name":"spr_cpu_back","path":"sprites/spr_cpu_back/spr_cpu_back.yy",},},
     {"id":{"name":"spr_explosion","path":"sprites/spr_explosion/spr_explosion.yy",},},
