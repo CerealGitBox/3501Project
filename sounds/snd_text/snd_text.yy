@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"snd_bonzi_txt",
+  "%Name":"snd_text",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -12,7 +12,7 @@
   "conversionMode":0,
   "duration":0.10249433,
   "exportDir":"",
-  "name":"snd_bonzi_txt",
+  "name":"snd_text",
   "parent":{
     "name":"Sounds",
     "path":"folders/Sounds.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"snd_bonzi_txt.wav",
+  "soundFile":"snd_text.wav",
   "volume":0.3,
 }

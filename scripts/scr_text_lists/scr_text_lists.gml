@@ -51,10 +51,13 @@ global.tutorial_text = [ //23
 "This part is an ultra-fast memory storage for frequently accessed CPU data.",
 "If you get reports of missing data, check the cache in SRAM.",
 
-//19-23
+//19-26
 "And that's all there is to know!",
 "You can check the layout of the CPU and its parts at any time with your 'F' key.",
+"To get started, pick up a folder and drag it down towards you in the middle of the screen.",
+"Don't like the job? Press space and select a new folder.",
 "If you REALLY get in a bind and need to know what parts to fix, call me over with your phone.",
+"When you're fixing the CPU, you can access it by hovering over the bottom-right of your screen.",
 "I'll help you out once per shift no charge, but after that it'll cost ya!",
 "Now get to work!"
 ];

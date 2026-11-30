@@ -51,10 +51,10 @@ if (instance_exists(obj_textbox)) {
 			case 18:
 				tbox_current_sprite = spr_guy_looking;
 			break;
-			case 21:
+			case 23:
 				tbox_current_sprite = spr_guy_looking;
 			break;
-			case 23:
+			case 26:
 				tbox_current_sprite = spr_guy_shocked;
 			break;
 			default:
