@@ -259,6 +259,8 @@
     {"id":{"name":"snd_mg_win","path":"sounds/snd_mg_win/snd_mg_win.yy",},},
     {"id":{"name":"snd_money","path":"sounds/snd_money/snd_money.yy",},},
     {"id":{"name":"scribble_fallback_bulletpoint","path":"sprites/scribble_fallback_bulletpoint/scribble_fallback_bulletpoint.yy",},},
+    {"id":{"name":"spr_alu_dialog","path":"sprites/spr_alu_dialog/spr_alu_dialog.yy",},},
+    {"id":{"name":"spr_alu_window","path":"sprites/spr_alu_window/spr_alu_window.yy",},},
     {"id":{"name":"spr_back_to_main","path":"sprites/spr_back_to_main/spr_back_to_main.yy",},},
     {"id":{"name":"spr_bg_mg","path":"sprites/spr_bg_mg/spr_bg_mg.yy",},},
     {"id":{"name":"spr_bg_normal","path":"sprites/spr_bg_normal/spr_bg_normal.yy",},},
