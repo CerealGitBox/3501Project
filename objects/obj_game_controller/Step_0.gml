@@ -5,7 +5,7 @@ global.substate == SUBSTATE.IN_MINIGAME) {
 		timebar_y = lerp(timebar_y, 40, 0.1);
 	} else {
 		timer_y = lerp(timer_y, -100, 0.1);
-		timebar_y = lerp(timebar_y, -400, 0.1)
+		timebar_y = lerp(timebar_y, -400, 0.1);
 	}
 }
 
@@ -83,8 +83,13 @@ switch global.game_state {
 		switch global.substate {
 		case SUBSTATE.DEFAULT:
 			if (room == rm_main) {
-				timer_y = lerp(timer_y, 100, 0.1);
-				timebar_y = lerp(timebar_y, 40, 0.1);
+				if (!global.viewing_ref) {
+					timer_y = lerp(timer_y, 100, 0.1);
+					timebar_y = lerp(timebar_y, 40, 0.1);
+				} else {
+					timer_y = lerp(timer_y, -100, 0.1);
+					timebar_y = lerp(timebar_y, -400, 0.1);
+				}
 				back_main_spawned = false;
 				if (!first_folder_spawned) {
 					instance_create_layer(0, 0, "Instances", obj_folder_handler);

@@ -15,7 +15,7 @@ switch global.game_state {
 	break;
 	
 	case GAME_STATE.TITLE:
-		if (global.game_finished) {
+		if (global.game_finished && room == rm_title) {
 			draw_sprite(spr_complete_star, 0, 40, 850);
 		}
 	break;

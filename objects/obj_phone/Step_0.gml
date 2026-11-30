@@ -4,9 +4,11 @@ switch global.substate {
 		phone_x+phone_w, phone_y+phone_h) && !global.hint_active) {
 			x = lerp(x, phone_x, 0.1);
 			if (mouse_check_button_pressed(mb_left)) {
-				global.money -= cost;
-				if (cost < 50) cost += 10;
-				global.hint_active = true;
+				if (global.money >= cost) {
+					global.money -= cost;
+					if (cost < 50) cost += 10;
+					global.hint_active = true;
+				}
 			}
 		} else {
 			x = lerp(x, 1920, 0.1);

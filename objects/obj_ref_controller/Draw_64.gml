@@ -1,0 +1,1 @@
+if (global.game_state == GAME_STATE.LEVEL) draw_sprite(ref_sprites[ref_page], 0, x, y);
