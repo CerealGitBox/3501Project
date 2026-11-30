@@ -5,7 +5,6 @@
 
 parent_part = noone;
 
-<<<<<<< Updated upstream
 //TEST MODE: lets this minigame run on its own in a test room (no main game running).
 //When a round ends the result shows on screen: R or Enter replays, 1-5 picks the level.
 //(Level keys only work on the result screen.)
@@ -22,9 +21,6 @@ test_finish = function(_msg) {
 };
 
 ranges = [1, 1, 1, 1, 1];
-=======
-ranges = [1, 1, 1, 1, 1]; //this sucked when they all weren't 1 trust me
->>>>>>> Stashed changes
 missing_range = ranges[global.level_number];
 missing_digits = irandom_range(1, missing_range);
 	//sets number of digits player must input
