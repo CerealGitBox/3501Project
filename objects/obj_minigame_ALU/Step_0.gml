@@ -78,9 +78,18 @@ switch global.substate {
 			keyboard_string = "";
 			player_text = "";
 			bools_calculated = true;
+			//restart the timer for the "Is the ALU faulty?" answer
+			timer = level_timers[global.level_number];
+			timebar_current = timer;
 		}
 	
 		if (answers_inputted && bools_calculated) {
+			//the Y/N answer is timed too; running out of time fails the minigame
+			if (timer > 0) {
+				timer -= delta_time / 1000000;
+				timebar_current = timer;
+			} else failed_minigame = true;
+
 			player_text = keyboard_string;
 			if (keyboard_check_pressed(vk_enter)) {
 				if (string_length(player_text) == 1) {
