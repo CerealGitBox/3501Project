@@ -11,6 +11,21 @@
 
 parent_part = noone;
 
+//TEST MODE: lets this minigame run on its own in a test room (no main game running).
+//When a round ends the result shows on screen: R or Enter replays, 1-5 picks the level.
+//(Level keys only work on the result screen, since digits are used for answers.)
+//Has no effect during the real game.
+test_mode = !instance_exists(obj_game_controller);
+if (test_mode) {
+	global.substate = SUBSTATE.IN_MINIGAME;
+	if (!variable_global_exists("level_number")) global.level_number = 0;
+	randomize();
+}
+test_result = "";
+test_finish = function(_msg) {
+	test_result = _msg; //shown by Draw; no pop-up (pop-ups break in the browser)
+};
+
 level_timers = [40, 10, 8, 8, 5];
 timer = level_timers[global.level_number];
 
@@ -29,11 +44,13 @@ for (var i = 0; i < 8; i++) {
 
 hex_index = irandom_range(0, array_length(hex_list)-1);
 
-hex_x_pos = [512, 960, 512, 960, 512, 960, 512, 960];
-hex_y_pos = [160, 160, 288, 288, 416, 416, 544, 544];
+//UI layout: the 8 addresses sit in a 2 x 4 grid of boxes inside the ICP_Pipeline.exe window
+//(the click areas follow these values)
+hex_x_pos = [500, 1000, 500, 1000, 500, 1000, 500, 1000];
+hex_y_pos = [360, 360, 460, 460, 560, 560, 660, 660];
 
-hex_w = 384;
-hex_h = 64;
+hex_w = 420;
+hex_h = 72;
 
 hex_rect_x1 = hex_x_pos[0];
 hex_rect_y1 = hex_y_pos[0];
@@ -80,8 +97,20 @@ if (faulty) {
 	final_bin_string = dec_to_bin(_rn, 8);
 } else final_bin_string = (dec_to_bin(dec_ans, 8));
 
-yes_button_x = 560;
-no_button_x = 990;
-button_y = 670;
+//check / X buttons drawn at 60% size; their click areas are scaled to match
+button_scale = 0.6;
+yes_button_x = 720;
+no_button_x = 1020;
+button_y = 640;
+
+//UI layout: ICP_Pipeline.exe window (spr_icp_window)
+window_x = 190;
+window_y = 60;
+ui_green = make_color_rgb(120, 255, 170);
+ui_label = make_color_rgb(0, 170, 90);
+ui_dim = make_color_rgb(46, 107, 68);
+ui_row_bg = make_color_rgb(13, 58, 28);
+ui_box = make_color_rgb(29, 107, 58);
+ui_blue = make_color_rgb(10, 74, 138);
 
 failed_minigame = false;
